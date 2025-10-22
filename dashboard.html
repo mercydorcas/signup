@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+    font-family: Arial, sans-serif;
+    /* background-color: #f0f0f0; */
+      background: #43c6ac;
+  background: -webkit-linear-gradient(to right, #43c6ac, #f8ffae); 
+  background: linear-gradient(to right, #43c6ac, #f8ffae); 
+}
+
+/* 
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+} */
+
+h1 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#usersName {
+    color: #4CAF50;
+}
+
+button {
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #3e8e41;
+}
+
+#profilePic {
+    border: 2px solid #4CAF50;
+    margin: 20px;
+}
+
+#title, #description {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#picture {
+    margin-bottom: 20px;
+}
+
+#blogImg {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #4CAF50;
+}
+
+#preview {
+    margin-top: 20px;
+}
+
+#preview img, #preview video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.logout-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+
+    </style>
+</head>
+
+<body>
+    <h1> welcome <span id="usersName"> loading.... </span></h1> 
+    <button onclick="logOut()"> logout </button>
+    <img id="profilePic" style="width:70px; height:70px; border-radius: 50%; object-fit: cover;" src="../../../Documents/WhatsApp Image 2025-09-15 at 02.56.18_6ed56dcf.jpg" alt="">
+    <button id="edit-profile-btn" onclick="editProfile()">EditProfile</button>
+    <div>
+        <div> <input type="text" id="title" placeholder="enter title here"> </div>
+
+        <div> <input type="text" id="description" placeholder="enter description here"> </div>
+
+        <input type="file" id="picture" accept=".jpg,.mp4,.jpeg,.mov" onchange="pickPicture()">
+        <div> <img id="blogImg" width="50px" height="50px" alt=""> </div>
+
+        <button onclick="postBlog()"> post </button>
+    </div>
+
+
+    <div id="preview">
+    </div>
+</body>
+</html>
+<script>
+    let users = JSON.parse(localStorage.getItem('databaseOctober')) || [];
+let currentUserIndex = localStorage.getItem('loggedInUserIndex');
+let currentUser = users[currentUserIndex];
+
+
+function checkUserAuth() {
+    if (!currentUser) {
+        alert('Unauthorized access!');
+        location.href = 'login.html';
+    }
+}
+checkUserAuth();
+
+function displayName() {
+    usersName.innerHTML = currentUser.username;
+}
+displayName();
+
+
+function logOut() {
+    let confirmLogout = window.confirm('Are you sure you want to logout?');
+    if (confirmLogout) {
+        localStorage.removeItem('loggedInUserIndex');
+        location.href = 'login.html';
+    }
+}
+
+
+let blogDatabase = currentUser.blogs || [];
+currentUser.blogs = blogDatabase; // ensure property exists
+
+
+function postBlog() {
+    if (!title.value.trim() || !description.value.trim() || !blogImg.src) {
+        alert('All fields are mandatory');
+        return;
+    }
+
+    
+    if (blogDatabase.find(blogObj => blogObj.title === title.value.trim())) {
+        alert('Blog title already exists');
+        return;
+    }
+
+    let blog = {
+        title: title.value.trim(),
+        description: description.value.trim(),
+        image: blogImg.src,
+        isLiked: false
+    };
+
+    blogDatabase.push(blog);
+    localStorage.setItem('databaseOctober', JSON.stringify(users));
+    displayBlogs();
+
+    // Clear input fields after posting
+    title.value = '';
+    description.value = '';
+    blogImg.src = '';
+}
+
+
+function displayBlogs() {
+    preview.innerHTML = '';
+
+    if (blogDatabase.length === 0) {
+        preview.innerHTML = 'No blogs yet...';
+    } else {
+        blogDatabase.forEach((blog, i) => {
+            preview.innerHTML += `
+                <div style="margin-bottom: 20px;">
+                    <p><strong>${blog.title}</strong></p>
+                    <p>${blog.description}</p>
+                    <img width="200" height="200" src="${blog.image}" style="border-radius:10px;"/><br>
+                    <button onclick="helpLike(${i})">${blog.isLiked ? 'UNLIKE' : 'LIKE'}</button>
+                    <button onclick="deleteBlog(${i})">Delete</button>
+                </div>
+            `;
+        });
+    }
+}
+displayBlogs();
+
+
+function helpLike(index) {
+    currentUser.blogs[index].isLiked = !currentUser.blogs[index].isLiked;
+    localStorage.setItem('databaseOctober', JSON.stringify(users));
+    displayBlogs();
+}
+
+function deleteBlog(index) {
+    let canDelete = confirm('Are you sure you want to delete this blog?');
+    if (canDelete) {
+        currentUser.blogs.splice(index, 1);
+        localStorage.setItem('databaseOctober', JSON.stringify(users));
+        displayBlogs();
+    }
+}
+
+
+function pickPicture() {
+    let file = document.getElementById('picture').files[0];
+
+    if (!file) {
+        alert('Please attach a file');
+        return;
+    }
+
+    if (file.size / 1024 > 400) {
+        alert('File too large, make sure it’s less than 400KB');
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.addEventListener('load', (e) => {
+        blogImg.src = e.target.result;
+    });
+}
+
+
+function editProfile() {
+    let fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = '.jpg,.jpeg,.png';
+
+    fileInput.onchange = function() {
+        let file = fileInput.files[0];
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.addEventListener('load', (e) => {
+            document.getElementById('profilePic').src = e.target.result;
+            currentUser.profilePicture = e.target.result;
+            users[currentUserIndex] = currentUser;
+            localStorage.setItem('databaseOctober', JSON.stringify(users));
+        });
+    };
+    fileInput.click();
+}
+
+
+function displayProfilePicture() {
+    let profilePic = document.getElementById('profilePic');
+    if (currentUser.profilePicture) {
+        profilePic.src = currentUser.profilePicture;
+    } else {
+        profilePic.src = 'default-profile-picture.jpg'; // default fallback
+    }
+}
+displayProfilePicture();
+
+
+    let obj = {
+        name: 'dave',
+        isliked: true
+    }
+
+
+    obj.isliked = !obj.isliked
+
+
+    let arr = [1, 24, 465]
+
+    arr.find((num) => { return num === 24 })
+
+    arr.splice(1, 1)
+
+
+
+</script>

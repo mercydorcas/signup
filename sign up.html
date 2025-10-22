@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        table,
+        th,
+        tr,
+        td,
+        thead,
+        tbody {
+            border: 1px solid blue;
+            border-collapse: collapse;
+            padding: 10px;
+
+        }
+        body {
+             height: 100vh;
+  font-family: sans-serif;
+  background: #43c6ac;
+  background: -webkit-linear-gradient(to right, #43c6ac, #f8ffae); 
+  background: linear-gradient(to right, #43c6ac, #f8ffae); 
+}
+
+.form {
+  margin: auto;
+  padding: 5px;
+  max-width: 420px;
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  background-image: linear-gradient(to bottom, #00183b, #002452, #00306b, #003d85, #004a9f);
+  border-radius: 10px;
+  box-shadow: 0 0 20px 2px rgba(27,50,94);
+  letter-spacing: 0.5px;
+}
+
+.form h1{
+  text-align: center;
+  margin: 20px 0 35px 0;
+  color: white;
+  text-shadow: 1px 3px rgba(255, 255, 255, 0.1);
+}
+
+.form-group {
+  margin: 2px 2px;
+  max-width: 100%;
+  min-height: 68px;
+  margin: 10px 0 0 0;
+  padding: 0 35px;
+  border-radius: 10px;
+  position: relative;
+}
+
+.form-group input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 12px;
+  font-size: 17px;
+  letter-spacing: 0.25px;
+  border-radius: 20px;
+  border: 1.5px solid rgb(31,187,176);
+  background-color: rgba(248,255,174, 0.2);
+  color: rgba(248, 255, 174, 0.9);
+}
+
+.form-group input:active,
+.form-group input:focus {
+  background-color: rgba(31,187,176, 0.2);
+  outline: none;
+  /* autocomplete: off; */
+  box-shadow: 0 0 2px 0 rgb(248, 255, 174);
+  border: 1.5px solid rgb(248, 255, 174);
+  color: rgb(248, 255, 174);
+}
+
+.form-group input::selection {
+  background-color: rgba(31,187,176);
+}
+
+.form-group label{
+  pointer-events: none;
+  position: absolute;
+  margin: 0;
+  padding: 0 2px;
+  top: 9px;
+  left: 47px;
+  font-size: 16px;
+  color: rgba(230, 230, 230, 0.7);
+  transition: all 0.12s ease;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label{
+  transform: translateY(-27px);
+  font-size: 14px;
+  font-weight: bold;
+  color: rgb(248, 255, 174);
+}
+
+.error{
+  color: rgb(255, 102, 102);
+  margin: 3px 0px 0px 12px;
+  font-size: 12.5px;
+  display: none;
+  letter-spacing: 0px;
+}
+
+.form input[type="button"]{
+  display: block;
+  margin: 20px auto 10px;
+  width: 110px;
+  height: 45px;
+  border-radius: 25px;
+  font-size: 17px;
+  border: none;
+  text-transform: capitalize;
+  background-color: rgba(31,187,176, 0.8);
+  color: white;
+  cursor: auto;
+  outline: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form input[type="button"]:hover,
+.form input[type="button"]:focus{
+  background-color: #2991CF;
+  box-shadow: 0 0 2px 0px #2991CF;
+}
+
+.form-bottom {
+  text-align: center;
+  margin: 15px 0;
+  font-size: 12px;
+  letter-spacing: 0.75px;
+}
+
+.form-bottom a{
+  text-decoration: none;
+  color: #1FBBB0;
+}
+
+.form-bottom a:hover,
+.form-bottom a:focus{
+  color: #2991CF;
+  outline: none;
+}
+
+    </style>
+</head>
+
+<body>
+    <form class="form">
+        <h1>Sign Up</h1>
+        <div class="form-group">
+            <input type="text" placeholder=" " id="namee">
+            <label for="name">Name</label>
+            <div class="error">
+                <i class="fas fa-exclamation-circle"></i>
+                Error encountered!
+            </div>
+        </div>
+        <div class="form-group">
+            <input type="email" placeholder=" " id="email">
+            <label for="email">Email</label>
+            <div class="error">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <input type="password" placeholder=" " id="password">
+            <label for="password">Password</label>
+            <div class="error">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <input type="password" placeholder=" " id="confirmpassword">
+            <label for="confirm">Confirm</label>
+            <div class="error">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+        </div>
+
+        <div style="margin-left: 40px; color: white;">
+            <input id="agree" type="checkbox">
+            <label for="agree"> : agree to terms and conditions </label>
+        </div>
+
+
+
+        <input type="button" value="Sign Up" onclick="submitForm()" >
+        <div class="form-bottom">
+            <a href="#">Forgot Password?</a>
+        </div>
+    </form>
+    <div style="height: 100vh; width: 100%; background-color: white; margin-top: 100px;">
+
+        <table>
+            <thead>
+                <th> s/n</th>
+                <th> username </th>
+                <th> email</th>
+                <th> password</th>
+            </thead>
+            <tbody id="tbody">
+
+            </tbody>-
+        </table>
+
+    </div>
+</body>
+
+</html>
+<script>
+
+    let database = JSON.parse(localStorage.getItem('databaseOctober')) || []
+    displayUsers()
+    function submitForm(params) {
+
+        let usersName = namee.value.trim()
+        let usersMail = email.value.trim()
+        let usersPassword = password.value.trim()
+        let usersConfirm = confirmpassword.value.trim()
+
+
+        if (!usersName || !usersMail || !usersPassword || !usersConfirm) {
+            alert('all fields are mandatory')
+        }
+        else if (database.find((userObj, i) => { return userObj === usersMail })) {
+            alert('user already exists')
+        } else if (usersPassword !== usersConfirm) {
+            alert('passwords do not match')
+        } else if (usersPassword.length < 8) {-
+            alert('passwords must be at least 8 characters')
+        } else if (!agree.checked) {
+            alert("please agree to terms and conditions")
+        }
+
+
+        else {
+            let userObj = {
+                username: usersName,
+                email: usersMail,
+                password: usersPassword
+            }
+
+            database.push(userObj)
+
+            localStorage.setItem('databaseOctober', JSON.stringify(database))
+            displayUsers()
+            alert('signup successful')
+             window.location.href = 'login.html' 
+        }
+
+
+    }
+
+
+
+
+    function displayUsers() {
+        tbody.innerHTML = ''
+        database.forEach((obj, i) => {
+            tbody.innerHTML += ` <tr>
+                    <td> ${i + 1} </td>
+                    <td> ${obj.username} </td>
+                    <td> ${obj.email}</td>
+                    <td> ${obj.password}</td>
+                </tr>`
+        })
+    }
+
+
+    // localStorage.setItem('userObj', JSON.stringify({ name: 'dave', class: 'jss3b' }))
+
+
+    // let theUserObjISaved = localStorage.getItem('userObj')
+
+
+    // console.log(JSON.parse(theUserObjISaved), typeof JSON.parse(theUserObjISaved));
+
+    // localStorage.removeItem('userObj')
+
+    // console.log(theUserObjISaved);
+
+
+    // localStorage.clear()
+
+
+</script>
